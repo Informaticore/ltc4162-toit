@@ -63,7 +63,7 @@ class LTC4162:
     Returns the IBAT (battery current) value as %.2f string
   */
   ibat -> string:
-    value := read IBAT
+    value := (read IBAT).sign_extend --bits=16  // Negative when the battery is discharging.
     debug "ibat register value: $value"
     ad_sensitivity := 1/(INTERNAL_SPAN_TERM*RSNSB*AD_GAIN)
     debug "ad_sensitivity: $ad_sensitivity"
@@ -84,7 +84,7 @@ class LTC4162:
     Returns the IIN (input current) value as %.2f string
   */
   iin -> string:
-    value := read IIN
+    value := (read IIN).sign_extend --bits=16
     debug "iin register value: $value"
     ad_sensitivity := 1/(INTERNAL_SPAN_TERM*RSNSI*AD_GAIN)
     debug "ad_sensitivity: $ad_sensitivity"
